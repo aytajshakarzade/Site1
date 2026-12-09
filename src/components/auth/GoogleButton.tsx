@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
@@ -15,7 +15,12 @@ export function GoogleButton({ next }: { next: string }) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const [loading, setLoading] = useState(false);
-  const [showMark, setShowMark] = useState(true);
+  const [showMark, setShowMark] = useState(false);
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setShowMark(true);
+    img.src = "/google-g.svg";
+  }, []);
   const go = async () => {
     const sb = getBrowserSupabase();
     if (!sb) return toast.error(t("notConfigured"));
@@ -29,7 +34,7 @@ export function GoogleButton({ next }: { next: string }) {
   };
   return (
     <Button type="button" variant="secondary" size="lg" className="w-full font-medium" loading={loading} onClick={go}>
-      {showMark && <img src="/google-g.svg" alt="" width={18} height={18} onError={() => setShowMark(false)} />}
+      {showMark && <img src="/google-g.svg" alt="" width={18} height={18} />}
       {t("google")}
     </Button>
   );

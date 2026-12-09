@@ -23,7 +23,7 @@ export function AuthModalProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={{ openAuth }}>
       {children}
-      <Modal open={!!opts} onClose={close} title={opts?.mode === "signup" ? t("signupTitle") : t("loginTitle")} closeLabel={tn("close")}>
+      <Modal open={!!opts} onClose={close} title={t("stepTitle")} closeLabel={tn("close")}>
         {opts && (
           <AuthPanel
             key={opts.mode}

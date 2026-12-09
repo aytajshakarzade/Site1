@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: t("title"), template: `%s · Yurd` },
+    title: { default: t("title"), template: `%s · 3bnb` },
     description: t("description"),
     alternates: { languages: { az: "/az", en: "/en", ru: "/ru" } },
-    openGraph: { title: t("title"), description: t("description"), type: "website", locale: { az: "az_AZ", en: "en_GB", ru: "ru_RU" }[locale], siteName: "Yurd" },
+    openGraph: { title: t("title"), description: t("description"), type: "website", locale: { az: "az_AZ", en: "en_GB", ru: "ru_RU" }[locale], siteName: "3bnb" },
     robots: { index: false, follow: false },
   };
 }

@@ -1,7 +1,7 @@
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
-/** Original Yurd mark: a pitched roof with a rounded doorway, one continuous stroke. */
+/** Original 3bnb mark: a pitched roof with a rounded doorway, one continuous stroke. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("h-8 w-8", className)} fill="none">

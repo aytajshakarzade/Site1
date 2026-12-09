@@ -7,7 +7,7 @@ const intl = createIntlMiddleware(routing);
 
 export async function middleware(request: NextRequest) {
   const response = intl(request);
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ykxxxtykctobskjhrrlk.supabase.co";
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return response;
 

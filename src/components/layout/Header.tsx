@@ -1,14 +1,13 @@
 "use client";
-import { Search } from "lucide-react";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { Search, X } from "lucide-react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { LanguageButton } from "./LanguageModal";
 import { UserMenu } from "./UserMenu";
-import { Modal } from "@/components/ui/Modal";
 import { SearchForm } from "@/components/search/SearchForm";
 import { cn } from "@/lib/utils";
 import type { Region } from "@/lib/types";
@@ -25,6 +24,14 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  useEffect(() => {
+    if (!searchOpen) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setSearchOpen(false);
+    document.addEventListener("keydown", k);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", k); document.body.style.overflow = prev; };
+  }, [searchOpen]);
 
   const overHero = isHome && !scrolled;
   const region = params.get("region") as Region | null;
@@ -73,11 +80,31 @@ export function Header() {
         </div>
         <div className="md:hidden"><LanguageButton  /></div>
       </div>
-      <Modal open={searchOpen} onClose={() => setSearchOpen(false)} title={tn("search")} closeLabel={tn("close")} size="lg" className="sm:overflow-visible">
-        <div className="p-4 sm:p-6">
-          <SearchForm initial={{ region: region ?? undefined, guests: guests || undefined, checkIn, checkOut }} onDone={() => setSearchOpen(false)} />
-        </div>
-      </Modal>
+      <AnimatePresence>
+        {searchOpen && (
+          <div className="fixed inset-0 z-[90]">
+            <motion.div className="absolute inset-0 bg-black/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSearchOpen(false)} />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={tn("search")}
+              initial={{ y: -40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -30, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 380, damping: 34 }}
+              className="absolute inset-x-0 top-0 h-[100dvh] overflow-y-auto bg-white px-4 pb-10 pt-4 md:h-auto md:overflow-visible md:px-10 md:pb-8 md:pt-6 md:shadow-float"
+            >
+              <div className="mx-auto mb-4 flex max-w-[960px] items-center justify-between md:mb-6">
+                <Link href="/" onClick={() => setSearchOpen(false)} aria-label={tn("home")}><Logo className="[&>span]:hidden sm:[&>span]:inline" /></Link>
+                <button type="button" onClick={() => setSearchOpen(false)} aria-label={tn("close")} className="grid h-10 w-10 place-items-center rounded-full border border-line hover:bg-canvas-soft"><X className="h-4 w-4" /></button>
+              </div>
+              <div className="mx-auto max-w-[960px]">
+                <SearchForm initial={{ region: region ?? undefined, guests: guests || undefined, checkIn, checkOut }} onDone={() => setSearchOpen(false)} />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

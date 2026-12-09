@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Yurd — Azərbaycanda kirayə evlər",
+    "title": "3bnb — Azərbaycanda kirayə evlər",
     "description": "Bakı, Quba, Qəbələ, Şəki, Şamaxı və Lənkəranda villa, mənzil, dağ şalesi və kiçik evləri kəşf edin. Tədris layihəsi.",
     "searchTitle": "Ev axtarışı",
     "favoritesTitle": "Seçilmişlər",
@@ -18,7 +18,7 @@
   "brand": {
     "badge": "Tədris layihəsi",
     "disclaimerShort": "Tədris layihəsi · elanlar farazidir · real rezervasiya və ödəniş yoxdur",
-    "disclaimer": "Yurd Airbnb-dən ilhamlanmış qeyri-rəsmi tədris layihəsidir və Airbnb, Inc. ilə heç bir əlaqəsi yoxdur. Bütün elanlar, ev sahibləri, rəylər və qiymətlər farazidir. Real rezervasiya aparılmır və heç bir ödəniş qəbul edilmir.",
+    "disclaimer": "3bnb Airbnb-dən ilhamlanmış qeyri-rəsmi tədris layihəsidir və Airbnb, Inc. ilə heç bir əlaqəsi yoxdur. Bütün elanlar, ev sahibləri, rəylər və qiymətlər farazidir. Real rezervasiya aparılmır və heç bir ödəniş qəbul edilmir.",
     "photos": "Şəkillər illüstrativ stok fotolardır.",
     "demoMode": "Demo rejimi: Supabase qoşulmayıb, ona görə giriş və rezervasiya deaktivdir. Baxış, axtarış, seçilmişlər, müqayisə və büdcə kalkulyatoru işləyir."
   },
@@ -230,7 +230,7 @@
     "draftSaved": "Tarix və qonaq sayınız yadda saxlanıb — sizi yenidən təsdiq səhifəsinə qaytaracağıq."
   },
   "auth": {
-    "welcome": "Yurd-a xoş gəlmisiniz",
+    "welcome": "3bnb-yə xoş gəlmisiniz",
     "loginTitle": "Daxil ol",
     "signupTitle": "Qeydiyyat",
     "email": "E-poçt",
@@ -273,7 +273,15 @@
     "errGeneric": "Xəta baş verdi. Yenidən cəhd edin.",
     "errOAuth": "Google ilə giriş alınmadı və ya ləğv edildi.",
     "notConfigured": "Bu demo versiyada autentifikasiya hələ qoşulmayıb.",
-    "backToLogin": "Girişə qayıt"
+    "backToLogin": "Girişə qayıt",
+    "stepTitle": "Daxil olun və ya qeydiyyatdan keçin",
+    "continue": "Davam et",
+    "welcomeBack": "Yenidən xoş gəlmisiniz",
+    "finishSignup": "Qeydiyyatı tamamlayın",
+    "googleOnly": "Bu e-poçt Google hesabına bağlıdır. Daxil olmaq üçün Google ilə davam edin.",
+    "changeEmail": "Başqa e-poçt istifadə et",
+    "terms": "\"Razıyam və davam et\" düyməsini seçməklə demo şərtlərlə və məxfilik məlumatı ilə razılaşıram. Adım və e-poçtum yalnız bu tədris layihəsinin işləməsi üçün saxlanılır.",
+    "signedUpCheck": "Hesab yaradıldı. Supabase-də e-poçt təsdiqi aktivdirsə, e-poçtunuzu təsdiqləyib daxil olun."
   },
   "validation": {
     "required": "Bu sahə mütləqdir.",
@@ -410,7 +418,7 @@
     "help": "Necə işləyir",
     "designSystem": "Dizayn sistemi",
     "regions": "Bölgələr",
-    "rights": "© {year} Yurd · Tədris layihəsi",
+    "rights": "© {year} 3bnb · Tədris layihəsi",
     "language": "Dil"
   },
   "admin": {

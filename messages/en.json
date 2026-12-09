@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Yurd — Stays across Azerbaijan",
+    "title": "3bnb — Stays across Azerbaijan",
     "description": "Discover villas, apartments, mountain chalets and tiny homes in Baku, Quba, Gabala, Sheki, Shamakhi and Lankaran. Educational demo project.",
     "searchTitle": "Search stays",
     "favoritesTitle": "Favourites",
@@ -18,7 +18,7 @@
   "brand": {
     "badge": "Educational demo",
     "disclaimerShort": "Educational project · fictional listings · no real bookings or payments",
-    "disclaimer": "Yurd is an unofficial educational project inspired by Airbnb and is not affiliated with Airbnb, Inc. All listings, hosts, reviews and prices are fictional. No real reservations are made and no payments are collected.",
+    "disclaimer": "3bnb is an unofficial educational project inspired by Airbnb and is not affiliated with Airbnb, Inc. All listings, hosts, reviews and prices are fictional. No real reservations are made and no payments are collected.",
     "photos": "Photos are illustrative stock images.",
     "demoMode": "Demo mode: Supabase is not configured, so login and reservations are disabled. Browsing, search, favourites, comparison and the budget calculator work."
   },
@@ -230,7 +230,7 @@
     "draftSaved": "Your dates and guests are saved — we'll take you back to checkout."
   },
   "auth": {
-    "welcome": "Welcome to Yurd",
+    "welcome": "Welcome to 3bnb",
     "loginTitle": "Log in",
     "signupTitle": "Sign up",
     "email": "Email",
@@ -273,7 +273,15 @@
     "errGeneric": "Something went wrong. Please try again.",
     "errOAuth": "Google sign-in failed or was cancelled.",
     "notConfigured": "Authentication isn't configured in this demo deployment yet.",
-    "backToLogin": "Back to log in"
+    "backToLogin": "Back to log in",
+    "stepTitle": "Log in or sign up",
+    "continue": "Continue",
+    "welcomeBack": "Welcome back",
+    "finishSignup": "Finish signing up",
+    "googleOnly": "This email is linked to Google. Continue with Google to log in.",
+    "changeEmail": "Use a different email",
+    "terms": "By selecting Agree and continue, I agree to the demo Terms and the Privacy information. My name and email are stored only to run this educational project.",
+    "signedUpCheck": "Account created. If email confirmation is on in Supabase, confirm your email, then log in."
   },
   "validation": {
     "required": "This field is required.",
@@ -410,7 +418,7 @@
     "help": "How it works",
     "designSystem": "Design system",
     "regions": "Regions",
-    "rights": "© {year} Yurd · Educational project",
+    "rights": "© {year} 3bnb · Educational project",
     "language": "Language"
   },
   "admin": {

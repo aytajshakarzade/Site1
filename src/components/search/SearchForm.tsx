@@ -90,9 +90,9 @@ export function SearchForm({ initial = {}, onDone, regionCounts, className }: { 
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
             className={cn(
-              "z-50 mt-3 rounded-[32px] border border-line bg-white p-6 text-ink shadow-float md:absolute md:top-full",
-              active === "where" && "md:left-0 md:w-[420px]",
-              active === "dates" && "md:left-1/2 md:w-[760px] md:-translate-x-1/2",
+              "z-50 mt-3 w-full rounded-3xl border border-line bg-white p-4 text-ink shadow-float sm:p-6 md:absolute md:top-full md:rounded-[32px]",
+              active === "where" && "md:left-0 md:w-[460px]",
+              active === "dates" && "md:inset-x-0 md:mx-auto md:w-full md:max-w-[820px]",
               active === "who" && "md:right-0 md:w-[380px]",
             )}
           >
