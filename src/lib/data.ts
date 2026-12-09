@@ -47,6 +47,8 @@ export const getListings = cache(async (): Promise<Listing[]> => {
   if (!sb) return CATALOG.filter((l) => l.isActive);
   const { data, error } = await sb.from("listings").select(LISTING_SELECT).eq("is_active", true).order("created_at");
   if (error?.code === "PGRST205") return CATALOG.filter((listing) => listing.isActive);
+  // With restricted Data API grants, there are no listings visible to this visitor.
+  if (error?.code === "42501") return [];
   if (error) throw new Error(error.message);
   return (data ?? []).map(mapListing);
 });
