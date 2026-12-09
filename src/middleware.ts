@@ -3,22 +3,27 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { routing } from "./i18n/routing";
 
+
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./lib/supabase/config";
+
 const intl = createIntlMiddleware(routing);
+
 
 export async function middleware(request: NextRequest) {
   const response = intl(request);
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ykxxxtykctobskjhrrlk.supabase.co";
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return response;
+
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return response;
+
 
   // Refresh the Supabase session cookie on every navigation.
-  const supabase = createServerClient(url, key, {
+  const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (list) => list.forEach(({ name, value, options }) => response.cookies.set(name, value, options)),
     },
   });
   const { data } = await supabase.auth.getUser();
+
 
   // Coarse gate for protected areas (pages also verify on the server; RLS is the final authority).
   const path = request.nextUrl.pathname;
@@ -31,6 +36,8 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
+
 export const config = {
   matcher: ["/((?!api|auth|_next|_vercel|.*\\..*).*)"],
 };
+
