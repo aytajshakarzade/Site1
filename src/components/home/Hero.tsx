@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { SearchForm } from "@/components/search/SearchForm";
 import type { Region } from "@/lib/types";
+import { Buta } from "@/components/brand/Buta";
 
 export function Hero({ image, regionCounts }: { image: string; regionCounts: Partial<Record<Region, number>> }) {
   const t = useTranslations("hero");
@@ -19,6 +20,8 @@ export function Hero({ image, regionCounts }: { image: string; regionCounts: Par
           <SmartImage src={image} alt="" fill priority sizes="100vw" className="h-full w-full" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-black/60" />
+        <Buta className="absolute -right-10 top-10 hidden w-[520px] rotate-[14deg] text-white/30 md:block" strokeWidth={1.3} />
+        <Buta mirror className="absolute -bottom-40 right-[28%] hidden w-[300px] -rotate-[30deg] text-white/15 lg:block" strokeWidth={1.3} />
       </div>
       <div className="relative mx-auto w-full max-w-page px-5 md:px-10 xl:px-20">
         <h1 className="max-w-3xl text-[40px] font-bold leading-[1.04] tracking-[-0.03em] text-white md:text-[64px]">

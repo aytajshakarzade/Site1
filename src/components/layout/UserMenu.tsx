@@ -59,7 +59,10 @@ export function UserMenu() {
                 <p className="truncate px-4 pb-2 pt-1 text-sm font-semibold">{name}</p>
                 <Link role="menuitem" className={item} href="/account/reservations">{t("reservations")}</Link>
                 <Link role="menuitem" className={item} href="/favorites">{t("favorites")}</Link>
+                <Link role="menuitem" className={item} href="/plans">{t("plans")}</Link>
                 <Link role="menuitem" className={item} href="/compare">{t("compare")}</Link>
+                <Link role="menuitem" className={item} href="/work">{t("work")}</Link>
+                <Link role="menuitem" className={item} href="/surprise">{t("surprise")}</Link>
                 <hr className="my-2 border-line" />
                 <Link role="menuitem" className={item} href="/account">{t("profile")}</Link>
                 <Link role="menuitem" className={item} href="/account/settings">{t("settings")}</Link>
@@ -75,6 +78,9 @@ export function UserMenu() {
                 <Link role="menuitem" className={item} href="/favorites">{t("favorites")}</Link>
                 <Link role="menuitem" className={item} href="/compare">{t("compare")}</Link>
                 <Link role="menuitem" className={item} href="/budget">{t("budget")}</Link>
+                <Link role="menuitem" className={item} href="/work">{t("work")}</Link>
+                <Link role="menuitem" className={item} href="/surprise">{t("surprise")}</Link>
+                <Link role="menuitem" className={item} href="/plans">{t("plans")}</Link>
               </>
             )}
           </motion.div>

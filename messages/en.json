@@ -10,7 +10,10 @@
     "signupTitle": "Sign up",
     "checkoutTitle": "Confirm your demo reservation",
     "accountTitle": "Account",
-    "adminTitle": "Admin"
+    "adminTitle": "Admin",
+    "workTitle": "Find a place to work",
+    "surpriseTitle": "Surprise pick within budget",
+    "plansTitle": "My trip plans"
   },
   "brand": {
     "badge": "Educational demo",
@@ -39,7 +42,11 @@
     "chooseLanguage": "Choose a language",
     "close": "Close",
     "home": "Home",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "work": "Work-friendly stays",
+    "surprise": "Surprise me",
+    "plans": "My trip plans",
+    "tools": "Tools"
   },
   "hero": {
     "title": "Discover Azerbaijan. Find your perfect stay.",
@@ -128,7 +135,9 @@
     "how3": "Log in, confirm the details and get a demo reservation reference. No payment.",
     "tools": "Plan with friends",
     "toolsSub": "Split the cost of a trip before you book.",
-    "openBudget": "Open budget calculator"
+    "openBudget": "Open budget calculator",
+    "toolsTitle": "Tools that help you decide",
+    "toolsLead": "Five extra features built for real trip-planning problems."
   },
   "card": {
     "night": "night",
@@ -498,7 +507,16 @@
     "empty": "Nothing found",
     "forbidden": "You don't have access to the admin panel.",
     "rows": "{count, plural, =1 {# row} other {# rows}}",
-    "count": "Reservations"
+    "count": "Reservations",
+    "plans": "Trip plans",
+    "kpiPlans": "Trip plans",
+    "owner": "Owner",
+    "work": "Work metrics",
+    "wifi": "Wi-Fi speed (Mbps)",
+    "hasDesk": "Dedicated desk",
+    "quiet": "Quietness (1–5)",
+    "planDeleted": "Plan deleted",
+    "deletePlanTitle": "Delete this trip plan?"
   },
   "errors": {
     "notFoundTitle": "We can't seem to find the page you're looking for",
@@ -513,5 +531,69 @@
     "of": "of",
     "yes": "Yes",
     "no": "No"
+  },
+  "work": {
+    "title": "Find a place to work",
+    "subtitle": "Remote work for a week? Filter by internet speed, a real desk and how quiet the place is. Metrics are fictional.",
+    "speed": "Internet speed",
+    "speedMin": "At least {mbps} Mbps",
+    "desk": "Dedicated desk",
+    "deskOnly": "Only places with a desk",
+    "quiet": "Quietness",
+    "quietMin": "At least {n}/5",
+    "score": "Work score",
+    "mbps": "{mbps} Mbps",
+    "noWifi": "No Wi-Fi",
+    "yes": "Yes",
+    "no": "No",
+    "results": "{count, plural, =0 {No places match} =1 {# place matches} other {# places match}}",
+    "panel": "Working from here",
+    "fictional": "Fictional metrics for the demo.",
+    "reset": "Reset"
+  },
+  "surprise": {
+    "title": "Surprise pick within my budget",
+    "subtitle": "Tell us where, how many and how much per night — we'll pick a stay from the catalogue for you.",
+    "region": "Region",
+    "anyRegion": "Anywhere",
+    "guests": "Guests",
+    "budget": "Max per night",
+    "go": "Surprise me",
+    "again": "Pick another",
+    "picking": "Picking…",
+    "none": "Nothing fits these limits. Try a bigger budget or another region.",
+    "match": "{count, plural, =1 {# stay fits} other {# stays fit}} your limits",
+    "view": "View this stay",
+    "yourPick": "Your surprise pick"
+  },
+  "plans": {
+    "title": "My trip plans",
+    "subtitle": "Group saved stays by trip and dates. Compare costs for the exact nights.",
+    "new": "New plan",
+    "name": "Plan name",
+    "namePh": "e.g. Sheki weekend",
+    "dates": "Trip dates",
+    "create": "Create plan",
+    "empty": "No trip plans yet",
+    "emptyHint": "Create a plan, then add stays from favourites or any listing page.",
+    "addTo": "Add to trip plan",
+    "added": "Added to {name}",
+    "removed": "Removed from plan",
+    "deleted": "Plan deleted",
+    "delete": "Delete plan",
+    "deleteTitle": "Delete “{name}”?",
+    "deleteText": "The plan will be removed. Saved stays stay in your favourites.",
+    "remove": "Remove",
+    "noDates": "No dates yet",
+    "estimate": "{nights, plural, =1 {# night} other {# nights}} · {total}",
+    "book": "Book these dates",
+    "addFromFav": "Add from favourites",
+    "cheapest": "Cheapest for these dates",
+    "stays": "{count, plural, =0 {No stays} =1 {# stay} other {# stays}}",
+    "localNote": "Saved on this device. Log in to sync plans with your account.",
+    "synced": "Synced with your account.",
+    "choose": "Choose a plan",
+    "createFirst": "Create your first plan",
+    "already": "Already in this plan"
   }
 }

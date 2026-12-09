@@ -36,6 +36,9 @@ export function mapListing(r: Row): Listing {
       .map((v: Row) => ({ id: v.id, author: v.author_name, avatar: v.author_avatar ?? "", rating: v.rating, date: v.created_at, comment: v.comment })),
     isFeatured: r.is_featured,
     isActive: r.is_active,
+    wifiMbps: r.wifi_mbps ?? 0,
+    hasDesk: !!r.has_desk,
+    quietScore: r.quiet_score ?? 3,
   };
 }
 

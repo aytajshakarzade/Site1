@@ -20,7 +20,7 @@ async function main() {
       id: l.id, slug: l.slug, title: l.title, description: l.description, region: l.region, type: l.type,
       price_per_night: l.price, max_guests: l.maxGuests, bedrooms: l.bedrooms, beds: l.beds, bathrooms: l.bathrooms,
       tags: l.tags, host_name: l.hostName, host_avatar: l.hostAvatar, host_bio: l.hostBio, host_since: l.hostSince,
-      rating: l.rating, is_featured: l.isFeatured, is_active: l.isActive,
+      rating: l.rating, is_featured: l.isFeatured, is_active: l.isActive, wifi_mbps: l.wifiMbps, has_desk: l.hasDesk, quiet_score: l.quietScore,
     }));
     must(await db.from("listing_images").delete().eq("listing_id", l.id));
     must(await db.from("listing_images").insert(l.images.map((img, position) => ({ listing_id: l.id, url: img.url, alt: img.alt, position }))));

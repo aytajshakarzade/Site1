@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Search, Heart, CalendarCheck, Calculator, ArrowRight } from "lucide-react";
+import { Search, Heart, CalendarCheck, Calculator, ArrowRight, Scale, Laptop, Gift, Map } from "lucide-react";
+import { Buta, ButaBackdrop } from "@/components/brand/Buta";
 import { Link } from "@/i18n/navigation";
 import { getListings } from "@/lib/data";
 import { HERO_IMAGE, REGION_IMAGES } from "@/lib/catalog";
@@ -13,7 +14,7 @@ import { SmartImage } from "@/components/ui/SmartImage";
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [listings, t, tr] = await Promise.all([getListings(), getTranslations("home"), getTranslations("regions")]);
+  const [listings, t, tr, tn] = await Promise.all([getListings(), getTranslations("home"), getTranslations("regions"), getTranslations("nav")]);
   const counts = Object.fromEntries(REGIONS.map((r) => [r, listings.filter((l) => l.region === r).length]));
   const byRating = [...listings].sort((a, b) => b.rating - a.rating);
 
@@ -27,7 +28,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Hero image={HERO_IMAGE} regionCounts={counts} />
 
-      <section className="mx-auto max-w-page px-5 pt-16 md:px-10 xl:px-20" aria-labelledby="dest-h">
+      <section className="relative mx-auto max-w-page px-5 pt-16 md:px-10 xl:px-20" aria-labelledby="dest-h">
+        <Buta className="pointer-events-none absolute right-6 top-4 hidden w-40 rotate-12 text-brand/15 md:block" />
         <Reveal>
           <h2 id="dest-h" className="text-[22px] font-semibold">{t("destinations")}</h2>
           <p className="text-ink-muted">{t("destinationsSub")}</p>
@@ -71,6 +73,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </Reveal>
           ))}
         </ol>
+        <div className="relative mt-16 overflow-hidden rounded-xl2 bg-canvas-soft p-6 md:p-10">
+          <ButaBackdrop />
+          <Reveal className="relative">
+            <h2 className="text-[26px] font-bold tracking-tight">{t("toolsTitle")}</h2>
+            <p className="text-ink-muted">{t("toolsLead")}</p>
+          </Reveal>
+          <ul className="relative mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              { href: "/compare", icon: Scale, label: tn("compare") },
+              { href: "/budget", icon: Calculator, label: tn("budget") },
+              { href: "/work", icon: Laptop, label: tn("work") },
+              { href: "/surprise", icon: Gift, label: tn("surprise") },
+              { href: "/plans", icon: Map, label: tn("plans") },
+            ].map((f, i) => (
+              <Reveal key={f.href} delay={i * 0.06}>
+                <li><Link href={f.href} className="group flex h-full flex-col gap-4 rounded-xl2 border border-line bg-white p-5 transition hover:-translate-y-1 hover:shadow-card">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-brand text-white transition-transform group-hover:scale-110"><f.icon className="h-5 w-5" /></span>
+                  <span className="flex items-center justify-between font-semibold">{f.label}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                </Link></li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
         <Reveal>
           <Link href="/budget" className="group mt-6 flex items-center justify-between gap-4 rounded-xl2 bg-ink p-6 text-white md:p-8">
             <div className="flex items-center gap-4">

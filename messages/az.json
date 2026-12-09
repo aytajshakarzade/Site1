@@ -10,7 +10,10 @@
     "signupTitle": "Qeydiyyat",
     "checkoutTitle": "Sınaq rezervasiyasını təsdiqləyin",
     "accountTitle": "Hesab",
-    "adminTitle": "Admin"
+    "adminTitle": "Admin",
+    "workTitle": "İşləmək üçün ev tap",
+    "surpriseTitle": "Büdcəmə uyğun sürpriz seçim",
+    "plansTitle": "Səfər planlarım"
   },
   "brand": {
     "badge": "Tədris layihəsi",
@@ -39,7 +42,11 @@
     "chooseLanguage": "Dil seçin",
     "close": "Bağla",
     "home": "Ana səhifə",
-    "skip": "Məzmuna keç"
+    "skip": "Məzmuna keç",
+    "work": "İş üçün evlər",
+    "surprise": "Sürpriz seçim",
+    "plans": "Səfər planlarım",
+    "tools": "Alətlər"
   },
   "hero": {
     "title": "Azərbaycanı kəşf et. Öz evini tap.",
@@ -128,7 +135,9 @@
     "how3": "Daxil olun, məlumatları təsdiqləyin və rezervasiya kodunu alın. Ödəniş yoxdur.",
     "tools": "Dostlarla planlaşdır",
     "toolsSub": "Rezervasiyadan əvvəl səfər xərcini bölüşdürün.",
-    "openBudget": "Büdcə kalkulyatorunu aç"
+    "openBudget": "Büdcə kalkulyatorunu aç",
+    "toolsTitle": "Qərar verməyə kömək edən alətlər",
+    "toolsLead": "Real səfər planlama problemlərini həll edən beş əlavə funksiya."
   },
   "card": {
     "night": "gecə",
@@ -498,7 +507,16 @@
     "empty": "Heç nə tapılmadı",
     "forbidden": "Admin panelinə giriş icazəniz yoxdur.",
     "rows": "{count} sətir",
-    "count": "Rezervasiyalar"
+    "count": "Rezervasiyalar",
+    "plans": "Səfər planları",
+    "kpiPlans": "Səfər planları",
+    "owner": "Sahibi",
+    "work": "İş göstəriciləri",
+    "wifi": "Wi-Fi sürəti (Mbit/s)",
+    "hasDesk": "İş masası",
+    "quiet": "Sakitlik (1–5)",
+    "planDeleted": "Plan silindi",
+    "deletePlanTitle": "Bu səfər planı silinsin?"
   },
   "errors": {
     "notFoundTitle": "Axtardığınız səhifəni tapa bilmədik",
@@ -513,5 +531,69 @@
     "of": "/",
     "yes": "Bəli",
     "no": "Xeyr"
+  },
+  "work": {
+    "title": "İşləmək üçün ev tap",
+    "subtitle": "Bir həftə uzaqdan işləyəcəksiniz? İnternet sürətinə, iş masasına və sakitliyə görə seçin. Göstəricilər farazidir.",
+    "speed": "İnternet sürəti",
+    "speedMin": "Ən azı {mbps} Mbit/s",
+    "desk": "İş masası",
+    "deskOnly": "Yalnız iş masası olan evlər",
+    "quiet": "Sakitlik",
+    "quietMin": "Ən azı {n}/5",
+    "score": "İş balı",
+    "mbps": "{mbps} Mbit/s",
+    "noWifi": "Wi-Fi yoxdur",
+    "yes": "Var",
+    "no": "Yoxdur",
+    "results": "{count, plural, =0 {Uyğun ev yoxdur} other {# uyğun ev}}",
+    "panel": "Burada işləmək",
+    "fictional": "Demo üçün farazi göstəricilər.",
+    "reset": "Sıfırla"
+  },
+  "surprise": {
+    "title": "Büdcəmə uyğun sürpriz seçim",
+    "subtitle": "Harada, neçə nəfər və gecəlik nə qədər — kataloqdan sizin üçün ev seçək.",
+    "region": "Bölgə",
+    "anyRegion": "İstənilən yer",
+    "guests": "Qonaqlar",
+    "budget": "Gecəlik maksimum",
+    "go": "Sürpriz et",
+    "again": "Başqasını seç",
+    "picking": "Seçilir…",
+    "none": "Bu şərtlərə uyğun ev yoxdur. Büdcəni artırın və ya başqa bölgə seçin.",
+    "match": "Şərtlərinizə {count} ev uyğundur",
+    "view": "Bu evə bax",
+    "yourPick": "Sizin sürpriz seçiminiz"
+  },
+  "plans": {
+    "title": "Səfər planlarım",
+    "subtitle": "Saxladığınız evləri səfərlərə və tarixlərə görə qruplaşdırın. Həmin gecələr üçün xərcləri müqayisə edin.",
+    "new": "Yeni plan",
+    "name": "Planın adı",
+    "namePh": "məs. Şəki həftəsonu",
+    "dates": "Səfər tarixləri",
+    "create": "Plan yarat",
+    "empty": "Hələ səfər planı yoxdur",
+    "emptyHint": "Plan yaradın, sonra seçilmişlərdən və ya istənilən elan səhifəsindən ev əlavə edin.",
+    "addTo": "Səfər planına əlavə et",
+    "added": "{name} planına əlavə edildi",
+    "removed": "Plandan çıxarıldı",
+    "deleted": "Plan silindi",
+    "delete": "Planı sil",
+    "deleteTitle": "“{name}” silinsin?",
+    "deleteText": "Plan silinəcək. Saxlanmış evlər seçilmişlərdə qalır.",
+    "remove": "Çıxar",
+    "noDates": "Tarix seçilməyib",
+    "estimate": "{nights} gecə · {total}",
+    "book": "Bu tarixlərə rezerv et",
+    "addFromFav": "Seçilmişlərdən əlavə et",
+    "cheapest": "Bu tarixlər üçün ən sərfəli",
+    "stays": "{count, plural, =0 {Ev yoxdur} other {# ev}}",
+    "localNote": "Bu cihazda saxlanılıb. Planları hesabla sinxronlaşdırmaq üçün daxil olun.",
+    "synced": "Hesabınızla sinxronlaşdırılıb.",
+    "choose": "Plan seçin",
+    "createFirst": "İlk planınızı yaradın",
+    "already": "Artıq bu plandadır"
   }
 }

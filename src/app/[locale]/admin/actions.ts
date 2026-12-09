@@ -24,6 +24,9 @@ const ListingInput = z.object({
   hostAvatar: z.string().url().startsWith("https://").or(z.literal("")),
   isActive: z.boolean(),
   isFeatured: z.boolean(),
+  wifiMbps: z.number().int().min(0).max(2000),
+  hasDesk: z.boolean(),
+  quietScore: z.number().int().min(1).max(5),
   amenities: z.array(z.enum(AMENITIES)),
   images: z.array(z.string().url().startsWith("https://")).min(3).max(20),
 });
@@ -41,6 +44,7 @@ export async function saveListing(input: ListingInputT): Promise<Result> {
     slug: v.slug, title: v.title, description: v.description, region: v.region, type: v.type, price_per_night: v.price,
     max_guests: v.maxGuests, bedrooms: v.bedrooms, beds: v.beds, bathrooms: v.bathrooms, rating: v.rating,
     host_name: v.hostName, host_avatar: v.hostAvatar || null, is_active: v.isActive, is_featured: v.isFeatured,
+    wifi_mbps: v.wifiMbps, has_desk: v.hasDesk, quiet_score: v.quietScore,
   };
   const res = v.id ? await a.sb.from("listings").update(row).eq("id", v.id).select("id").single() : await a.sb.from("listings").insert(row).select("id").single();
   if (res.error) return { ok: false, error: res.error.code === "23505" ? "SLUG_TAKEN" : res.error.message };
@@ -85,6 +89,15 @@ export async function setReservationStatus(id: string, status: "confirmed" | "ca
   const { error } = await a.sb.from("reservations").update({ status }).eq("id", z.string().uuid().parse(id));
   if (error) return { ok: false, error: error.code === "23P01" ? "DATES_UNAVAILABLE" : error.message };
   revalidateAll();
+  return { ok: true };
+}
+
+export async function deleteTripPlan(id: string): Promise<Result> {
+  const a = await requireAdmin();
+  if (!a.ok) return { ok: false, error: a.reason };
+  const { error } = await a.sb.from("trip_plans").delete().eq("id", z.string().uuid().parse(id));
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

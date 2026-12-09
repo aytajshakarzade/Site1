@@ -21,7 +21,7 @@ Without Supabase variables the app runs in **demo mode**: browsing, search/filte
 ## 2. Supabase setup
 
 1. Create a project at supabase.com.
-2. **SQL editor** → run `supabase/migrations/20261209000000_init.sql` (tables, RLS, triggers, `create_reservation` RPC).
+2. **SQL editor** → run `supabase/migrations/20261209000000_init.sql`, then `supabase/migrations/20261209010000_features.sql` (work metrics + trip plans).
 3. **SQL editor** → run `supabase/seed.sql` (24 listings, 108 images, 11 amenities, 72 reviews).
    *(Alternative: `SUPABASE_SERVICE_ROLE_KEY=… NEXT_PUBLIC_SUPABASE_URL=… npm run db:seed`. The service-role key is used only by this local script and is never shipped to the browser.)*
 4. **Project Settings → API**: copy the URL and the `anon` key into `.env.local`.
@@ -78,7 +78,19 @@ Clients cannot change `role`: column-level grants allow users to update only `fu
 - `next build` succeeds; TypeScript is clean; AZ/EN/RU message files have identical keys (463).
 - Headless Chrome flow (demo mode): favourites persist after reload, compare bar and 3-item limit, comparison table, category filter + URL params, combined filter (Qəbələ + 4 guests + ≤150 AZN + Wi-Fi → 1 result), empty state, live count in the filter drawer, language switch keeping the query, locale cookie, date validation, price calculation (130 × 3 + 39 = 429), guest Reserve → login with the draft saved. No horizontal overflow at 375px and 1440px.
 
-## 8. Feature status
+## 8. Extra features (PDF section 4: all five)
+
+| Feature | Route | Problem it solves |
+|---|---|---|
+| Compare stays | `/compare` | Up to 3 stays side by side; lowest price and top rating highlighted |
+| Group budget | `/budget`, listing page, checkout | Splits total trip cost per person |
+| Work-friendly stays | `/work`, listing page panel | Filter by internet speed, desk and quietness (fictional metrics, editable in admin) |
+| Surprise pick | `/surprise` | Random stay within region, guests and nightly budget |
+| Trip plans | `/plans`, "Add to trip plan" on listings | Group saved stays per trip with dates, cost estimate and cheapest badge; synced to Supabase when logged in; admin page `/admin/plans` |
+
+The buta (paisley) ornament in `src/components/brand/Buta.tsx` is an original line drawing of the traditional Azerbaijani motif.
+
+## 9. Feature status
 
 **Built and tested here:** catalogue, search and filters, details, gallery, favourites (local), comparison, budget calculator, AZ/EN/RU, booking validation and pricing, auth gate for guests, all database rules (RLS, RPC, overlap, idempotency).
 

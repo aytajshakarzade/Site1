@@ -19,5 +19,10 @@
 - "**Evləri müqayisə et** — problem: istifadəçi bir neçə tabı açıb qiymət və imkanları yadda saxlamağa çalışır. Üç elanı seçirəm və yanaşı cədvəldə qiyməti, reytinqi, tutumu və imkanları görürəm. Ən ucuz və ən yüksək reytinqli ev ayrıca işarələnir."
 - "**Dostlarla büdcə hesabla** — problem: qrup səfərində hər kəsin nə qədər ödəyəcəyi bəlli olmur. Gecə sayını, nəfər sayını və əlavə xərcləri seçirəm — adambaşı məbləğ dərhal görünür. Bu kalkulyator elan səhifəsində və təsdiq addımında da işləyir."
 
+**6b. Daha üç əlavə (45 san.)**
+- "**İşləmək üçün ev tap** — internet sürəti, iş masası və sakitliyə görə filtr; hər evin 'iş balı' var."
+- "**Büdcəmə uyğun sürpriz seçim** — bölgə, qonaq sayı və büdcəni seçirəm, 'Sürpriz et' basıram — kataloqdan uyğun ev açılır."
+- "**Səfər planım** — evləri səfərlərə görə qruplaşdırıram, tarix seçəndə hər evin ümumi qiyməti və ən sərfəlisi görünür."
+
 **7. Admin paneli və yekun (30 san.)**
 "Administrator real verilənlər bazasına bağlı paneldə statistikanı və qrafikləri görür, elanları üç dildə əlavə edir və redaktə edir, rezervasiyaları təsdiqləyir və ya ləğv edir. Sıravi istifadəçi bu panelə daxil ola bilməz — bunu verilənlər bazasının təhlükəsizlik qaydaları (RLS) təmin edir. Təşəkkür edirəm!"

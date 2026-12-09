@@ -66,6 +66,7 @@ export function Header() {
         </motion.button>
 
         <div className="hidden shrink-0 items-center gap-1 md:flex">
+          <Link href="/plans" className={cn("hidden rounded-full px-3 py-2.5 text-sm font-semibold transition lg:inline-block", overHero ? "hover:bg-white/10" : "hover:bg-canvas-soft")}>{tn("plans")}</Link>
           <Link href="/compare" className={cn("rounded-full px-3 py-2.5 text-sm font-semibold transition", overHero ? "hover:bg-white/10" : "hover:bg-canvas-soft")}>{tn("compare")}</Link>
           <LanguageButton className={overHero ? "hover:bg-white/10" : ""} />
           <UserMenu />

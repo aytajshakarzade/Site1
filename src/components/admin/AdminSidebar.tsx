@@ -1,5 +1,5 @@
 "use client";
-import { LayoutDashboard, Home, CalendarRange, Users, MessageSquare, ArrowLeft, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X } from "lucide-react";
+import { LayoutDashboard, Home, CalendarRange, Users, MessageSquare, Map, ArrowLeft, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -23,6 +23,7 @@ export function AdminSidebar() {
     { href: "/admin/reservations", label: t("reservations"), icon: CalendarRange, active: p.startsWith("/admin/reservations") },
     { href: "/admin/users", label: t("users"), icon: Users, active: p.startsWith("/admin/users") },
     { href: "/admin/reviews", label: t("reviews"), icon: MessageSquare, active: p.startsWith("/admin/reviews") },
+    { href: "/admin/plans", label: t("plans"), icon: Map, active: p.startsWith("/admin/plans") },
   ];
   const nav = (isMobile: boolean) => (
     <nav className="flex h-full flex-col gap-1 p-3">

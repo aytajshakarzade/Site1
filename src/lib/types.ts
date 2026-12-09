@@ -76,6 +76,10 @@ export interface Listing {
   reviews: Review[];
   isFeatured: boolean;
   isActive: boolean;
+  /** Fictional "work from here" metrics */
+  wifiMbps: number;
+  hasDesk: boolean;
+  quietScore: number; // 1..5
 }
 
 export interface SearchFilters {

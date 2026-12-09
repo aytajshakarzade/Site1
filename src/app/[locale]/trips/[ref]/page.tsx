@@ -7,6 +7,7 @@ import { mapListing, LISTING_SELECT } from "@/lib/data";
 import { formatDate, formatMoney, tr } from "@/lib/utils";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { SuccessCelebration } from "@/components/booking/SuccessCelebration";
+import { Buta } from "@/components/brand/Buta";
 
 export default async function TripPage({ params }: { params: Promise<{ locale: string; ref: string }> }) {
   const { locale, ref } = await params;
@@ -22,7 +23,9 @@ export default async function TripPage({ params }: { params: Promise<{ locale: s
   const [t, tb, ts, tst] = await Promise.all([getTranslations("checkout"), getTranslations("booking"), getTranslations("search"), getTranslations("status")]);
   const fmt = (d: string) => formatDate(d, locale, { weekday: "short", day: "numeric", month: "long", year: "numeric" });
   return (
-    <div className="mx-auto max-w-2xl px-5 py-12 text-center">
+    <div className="relative mx-auto max-w-2xl px-5 py-12 text-center">
+      <Buta className="pointer-events-none absolute -left-40 top-0 hidden w-64 -rotate-12 text-brand/15 md:block" />
+      <Buta mirror className="pointer-events-none absolute -right-40 top-0 hidden w-64 rotate-12 text-brand/15 md:block" />
       <div className="flex justify-center"><SuccessCelebration /></div>
       <h1 className="mt-6 text-[28px] font-semibold leading-tight">{t("successTitle")}</h1>
       <p className="mt-3 text-ink-muted">{t("reference")}: <span className="rounded-md bg-canvas-soft px-2 py-1 font-mono font-semibold text-ink">{r.reference}</span></p>

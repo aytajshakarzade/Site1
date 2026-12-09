@@ -84,3 +84,20 @@ select 'T28 cancelled dates can be rebooked', status = 'pending' as ok
 select 'T29 inactive listing booking must FAIL:';
 select public.create_reservation((select id from public.listings where slug = 'white-city-studio'), current_date + 3, current_date + 4, 1, 'Alice', 'alice@example.com', null, null, gen_random_uuid());
 reset role;
+
+-- Trip plans
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-4000-8000-000000000002', false);
+insert into public.trip_plans (user_id, name, check_in, check_out, listing_ids) values (auth.uid(), 'Bob trip', current_date + 30, current_date + 33, array['11111111-0000-4000-8000-000000000003']::uuid[]);
+select 'T30 bob sees own plan', count(*) = 1 as ok from public.trip_plans;
+select 'T31 plan for someone else must FAIL:';
+insert into public.trip_plans (user_id, name) values ('aaaaaaaa-0000-4000-8000-000000000001', 'hack');
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-4000-8000-000000000001', false);
+select 'T32 alice cannot see bob plan', count(*) = 0 as ok from public.trip_plans;
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-4000-8000-000000000003', false);
+select 'T33 admin sees all plans', count(*) = 1 as ok from public.trip_plans;
+reset role;

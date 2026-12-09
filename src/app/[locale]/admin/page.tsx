@@ -13,10 +13,11 @@ export default async function AdminDashboard({ params }: { params: Promise<{ loc
   const a = await requireAdmin();
   if (!a.ok) return null;
   const [t, tr_, tt, tst] = await Promise.all([getTranslations("admin"), getTranslations("regions"), getTranslations("types"), getTranslations("status")]);
-  const [listings, users, reservations] = await Promise.all([
+  const [listings, users, reservations, plans] = await Promise.all([
     a.sb.from("listings").select("id, region, type, is_active"),
     a.sb.from("profiles").select("id", { count: "exact", head: true }),
     a.sb.from("reservations").select("id, reference, status, total, created_at, check_in, check_out, guest_name, listing:listings(region, title)").order("created_at", { ascending: false }),
+    a.sb.from("trip_plans").select("id", { count: "exact", head: true }),
   ]);
   const L = listings.data ?? [];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -39,13 +40,14 @@ export default async function AdminDashboard({ params }: { params: Promise<{ loc
     { label: t("kpiReservations"), value: R.length },
     { label: t("kpiConfirmed"), value: R.filter((r) => r.status === "confirmed").length },
     { label: t("kpiCancelled"), value: R.filter((r) => r.status === "cancelled").length },
+    { label: t("kpiPlans"), value: plans.count ?? 0 },
     { label: t("kpiValue"), value: active.reduce((s, r) => s + Number(r.total), 0), money: true, hint: t("kpiValueHint") },
   ];
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">{t("dashboard")}</h1>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 2xl:grid-cols-7">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {kpis.map((k, i) => <Kpi key={k.label} {...k} i={i} />)}
       </div>
       <DashboardCharts trend={trend} byRegion={byRegion} byType={byType} />

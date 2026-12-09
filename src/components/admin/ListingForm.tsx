@@ -15,7 +15,7 @@ import { cn, tr } from "@/lib/utils";
 
 const EMPTY: ListingInputT = {
   slug: "", title: { az: "", en: "", ru: "" }, description: { az: "", en: "", ru: "" }, region: "baku", type: "apartment",
-  price: 100, maxGuests: 2, bedrooms: 1, beds: 1, bathrooms: 1, rating: 4.8, hostName: "", hostAvatar: "", isActive: true, isFeatured: false, amenities: ["wifi"], images: [],
+  price: 100, maxGuests: 2, bedrooms: 1, beds: 1, bathrooms: 1, rating: 4.8, hostName: "", hostAvatar: "", isActive: true, isFeatured: false, amenities: ["wifi"], images: [], wifiMbps: 50, hasDesk: false, quietScore: 3,
 };
 
 export function ListingForm({ initial }: { initial?: ListingInputT }) {
@@ -92,6 +92,13 @@ export function ListingForm({ initial }: { initial?: ListingInputT }) {
         <div className="sm:col-span-2"><label className={label} htmlFor="hostav">{t("hostAvatar")}</label><input id="hostav" type="url" className={input} value={v.hostAvatar} onChange={(e) => set("hostAvatar", e.target.value)} /></div>
         <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" className="h-5 w-5 accent-ink" checked={v.isActive} onChange={(e) => set("isActive", e.target.checked)} />{t("active")}</label>
         <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" className="h-5 w-5 accent-ink" checked={v.isFeatured} onChange={(e) => set("isFeatured", e.target.checked)} />{t("featured")}</label>
+      </section>
+
+      <section className="grid gap-4 rounded-xl2 border border-line bg-white p-5 sm:grid-cols-3">
+        <h2 className="font-semibold sm:col-span-3">{t("work")}</h2>
+        <div><label className={label} htmlFor="wifi">{t("wifi")}</label><input id="wifi" type="number" min={0} max={2000} className={input} value={v.wifiMbps} onChange={(e) => set("wifiMbps", Number(e.target.value))} /></div>
+        <div><label className={label} htmlFor="quiet">{t("quiet")}</label><input id="quiet" type="number" min={1} max={5} className={input} value={v.quietScore} onChange={(e) => set("quietScore", Math.min(5, Math.max(1, Number(e.target.value))))} /></div>
+        <label className="flex items-center gap-2 self-end pb-3 text-sm font-medium"><input type="checkbox" className="h-5 w-5 accent-ink" checked={v.hasDesk} onChange={(e) => set("hasDesk", e.target.checked)} />{t("hasDesk")}</label>
       </section>
 
       <section className="rounded-xl2 border border-line bg-white p-5">

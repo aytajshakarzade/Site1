@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { LanguageButton } from "./LanguageModal";
 import { REGIONS } from "@/lib/types";
 import { Logo } from "@/components/brand/Logo";
+import { Buta } from "@/components/brand/Buta";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -13,7 +14,8 @@ export async function Footer() {
   const th = await getTranslations("home");
   const col = "space-y-3 text-sm";
   return (
-    <footer className="mt-24 border-t border-line bg-canvas-soft pb-24 md:pb-0">
+    <footer className="relative mt-24 overflow-hidden border-t border-line bg-canvas-soft pb-24 md:pb-0">
+      <Buta animate={false} className="pointer-events-none absolute -right-16 -top-12 w-[320px] rotate-[20deg] text-brand/[0.07]" />
       <div className="mx-auto max-w-page px-5 py-12 md:px-10 xl:px-20">
         <div className="mb-10 flex gap-3 rounded-xl border border-line bg-white p-5 text-sm text-ink-muted" role="note">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
@@ -35,6 +37,9 @@ export async function Footer() {
               <li><Link className="hover:underline" href="/favorites">{tn("favorites")}</Link></li>
               <li><Link className="hover:underline" href="/compare">{tn("compare")}</Link></li>
               <li><Link className="hover:underline" href="/budget">{tn("budget")}</Link></li>
+              <li><Link className="hover:underline" href="/work">{tn("work")}</Link></li>
+              <li><Link className="hover:underline" href="/surprise">{tn("surprise")}</Link></li>
+              <li><Link className="hover:underline" href="/plans">{tn("plans")}</Link></li>
             </ul>
           </div>
           <div className={col}>

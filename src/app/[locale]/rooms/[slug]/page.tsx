@@ -12,6 +12,8 @@ import { ListingBookingArea } from "@/components/listing/ListingBookingArea";
 import { ListingCard } from "@/components/listing/ListingCard";
 import { Avatar } from "@/components/ui/Avatar";
 import { Reveal } from "@/components/home/Reveal";
+import { WorkMeters } from "@/components/features/WorkPanel";
+import { Buta } from "@/components/brand/Buta";
 
 type P = { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<Record<string, string | undefined>> };
 
@@ -82,6 +84,13 @@ export default async function ListingPage({ params, searchParams }: P) {
                 return <li key={a} className="flex items-center gap-4"><Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden />{tr(AMENITY_NAMES[a], locale)}</li>;
               })}
             </ul>
+          </section>
+
+          <section className="relative overflow-hidden border-b border-line py-8">
+            <Buta className="absolute -right-10 -top-8 w-48 rotate-12 text-brand/10" animate={false} />
+            <h2 className="mb-5 text-[22px] font-semibold">{(await getTranslations("work"))("panel")}</h2>
+            <div className="relative max-w-md"><WorkMeters listing={l} /></div>
+            <p className="mt-3 text-xs text-ink-muted">{(await getTranslations("work"))("fictional")}</p>
           </section>
 
           <section id="reviews" className="scroll-mt-24 border-b border-line py-8">

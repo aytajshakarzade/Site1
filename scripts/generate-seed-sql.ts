@@ -17,10 +17,10 @@ for (const [code, name] of Object.entries(AMENITY_NAMES)) {
 }
 for (const l of CATALOG) {
   out.push(
-    `insert into public.listings (id, slug, title, description, region, type, price_per_night, max_guests, bedrooms, beds, bathrooms, tags, host_name, host_avatar, host_bio, host_since, rating, is_featured, is_active) values (` +
+    `insert into public.listings (id, slug, title, description, region, type, price_per_night, max_guests, bedrooms, beds, bathrooms, tags, host_name, host_avatar, host_bio, host_since, rating, is_featured, is_active, wifi_mbps, has_desk, quiet_score) values (` +
       [q(l.id), q(l.slug), j(l.title), j(l.description), q(l.region), q(l.type), l.price, l.maxGuests, l.bedrooms, l.beds, l.bathrooms,
-       `array[${l.tags.map(q).join(",")}]::text[]`, q(l.hostName), q(l.hostAvatar), j(l.hostBio), l.hostSince, l.rating, l.isFeatured, l.isActive].join(", ") +
-      `) on conflict (id) do update set slug = excluded.slug, title = excluded.title, description = excluded.description, price_per_night = excluded.price_per_night;`,
+       `array[${l.tags.map(q).join(",")}]::text[]`, q(l.hostName), q(l.hostAvatar), j(l.hostBio), l.hostSince, l.rating, l.isFeatured, l.isActive, l.wifiMbps, l.hasDesk, l.quietScore].join(", ") +
+      `) on conflict (id) do update set slug = excluded.slug, title = excluded.title, description = excluded.description, price_per_night = excluded.price_per_night, wifi_mbps = excluded.wifi_mbps, has_desk = excluded.has_desk, quiet_score = excluded.quiet_score;`,
   );
   l.images.forEach((img, i) =>
     out.push(`insert into public.listing_images (listing_id, url, alt, position) values (${q(l.id)}, ${q(img.url)}, ${j(img.alt)}, ${i});`),

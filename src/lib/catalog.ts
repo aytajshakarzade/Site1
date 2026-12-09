@@ -273,6 +273,9 @@ export const CATALOG: Listing[] = S.map((s, i) => {
     reviews: buildReviews(i),
     isFeatured: !!s.featured,
     isActive: true,
+    wifiMbps: s.amenities.includes("wifi") ? [25, 40, 60, 80, 100, 150][(i * 5) % 6] + (s.region === "baku" ? 100 : 0) : 0,
+    hasDesk: s.amenities.includes("workspace"),
+    quietScore: { forest: 5, tiny: 5, aframe: 5, chalet: 4, garden: 4, villa: 3, apartment: 2 }[s.type] - (s.region === "baku" && s.type !== "villa" ? 0 : 0),
   };
 });
 
