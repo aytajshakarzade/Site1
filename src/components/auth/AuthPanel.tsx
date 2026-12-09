@@ -14,6 +14,9 @@ import { Field } from "./Field";
 import { GoogleButton } from "./GoogleButton";
 import { cn } from "@/lib/utils";
 
+const adminLoginName = "admin@gmail.com";
+const internalAdminEmail = "admin@3bnb.invalid";
+
 export type AuthMode = "login" | "signup" | "forgot";
 type Step = "email" | "password" | "signup" | "google" | "forgot" | "done";
 
@@ -32,6 +35,7 @@ export function AuthPanel({ mode = "login", next, message, onSuccess }: { mode?:
 
   const checkEmail = async (value: string) => {
     setEmail(value);
+    if (value === adminLoginName) return setStep("password");
     if (!sb) return void toast.error(t("notConfigured"));
     const { data, error } = await sb.rpc("email_status", { p_email: value });
     if (error) return setStep(mode === "signup" ? "signup" : "password"); // RPC missing → fall back
@@ -111,7 +115,7 @@ function PasswordStep({ email, onForgot, onSuccess }: { email: string; onForgot:
   const onSubmit = handleSubmit(async (v) => {
     const sb = getBrowserSupabase();
     if (!sb) return;
-    const { error } = await sb.auth.signInWithPassword({ email, password: v.password });
+    const { error } = await sb.auth.signInWithPassword({ email: email === adminLoginName ? internalAdminEmail : email, password: v.password });
     if (error) return setError("root", { message: t(authErrorKey(error.message, error.code)) });
     toast.success(t("loggedIn"));
     onSuccess();
