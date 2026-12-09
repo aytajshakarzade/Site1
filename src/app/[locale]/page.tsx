@@ -1,9 +1,9 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Search, Heart, CalendarCheck, Calculator, ArrowRight, Scale, Laptop, Gift, Map } from "lucide-react";
-import { Buta, ButaBackdrop } from "@/components/brand/Buta";
+import { ButaBackdrop } from "@/components/brand/Buta";
 import { Link } from "@/i18n/navigation";
 import { getListings } from "@/lib/data";
-import { HERO_IMAGE, REGION_IMAGES } from "@/lib/catalog";
+import { REGION_IMAGES } from "@/lib/catalog";
 import { REGIONS } from "@/lib/types";
 import { Hero } from "@/components/home/Hero";
 import { HomeExplorer } from "@/components/home/HomeExplorer";
@@ -26,10 +26,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <Hero image={HERO_IMAGE} regionCounts={counts} />
+      <Hero regionCounts={counts} />
 
       <section className="relative mx-auto max-w-page px-5 pt-16 md:px-10 xl:px-20" aria-labelledby="dest-h">
-        <Buta className="pointer-events-none absolute right-6 top-4 hidden w-40 rotate-12 text-brand/15 md:block" />
         <Reveal>
           <h2 id="dest-h" className="text-[22px] font-semibold">{t("destinations")}</h2>
           <p className="text-ink-muted">{t("destinationsSub")}</p>
@@ -55,8 +54,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ListingRow title={t("guestFavorites")} subtitle={t("guestFavoritesSub")} listings={byRating.slice(0, 8)} href="/search?sort=rating" />
       <ListingRow title={t("mountain")} listings={listings.filter((l) => ["chalet", "aframe", "forest"].includes(l.type))} href="/search?category=cabins" />
       <ListingRow title={t("luxury")} listings={listings.filter((l) => l.type === "villa")} href="/search?category=villas" />
-      <ListingRow title={t("weekend")} listings={listings.filter((l) => l.tags.includes("weekend"))} href="/search?sort=price_asc" />
-      <ListingRow title={t("family")} listings={listings.filter((l) => l.tags.includes("family") || l.maxGuests >= 6)} href="/search?guests=6" />
 
       <HomeExplorer listings={listings} />
 
@@ -96,18 +93,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ))}
           </ul>
         </div>
-        <Reveal>
-          <Link href="/budget" className="group mt-6 flex items-center justify-between gap-4 rounded-xl2 bg-ink p-6 text-white md:p-8">
-            <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand"><Calculator className="h-6 w-6" /></span>
-              <div>
-                <p className="text-lg font-semibold">{t("tools")}</p>
-                <p className="text-white/75">{t("toolsSub")}</p>
-              </div>
-            </div>
-            <span className="hidden items-center gap-2 font-semibold sm:flex">{t("openBudget")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
-          </Link>
-        </Reveal>
       </section>
     </>
   );

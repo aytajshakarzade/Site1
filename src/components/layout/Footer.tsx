@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { Info } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LanguageButton } from "./LanguageModal";
 import { REGIONS } from "@/lib/types";
@@ -17,10 +16,6 @@ export async function Footer() {
     <footer className="relative mt-24 overflow-hidden border-t border-line bg-canvas-soft pb-24 md:pb-0">
       <Buta animate={false} className="pointer-events-none absolute -right-16 -top-12 w-[320px] rotate-[20deg] text-brand/[0.07]" />
       <div className="mx-auto max-w-page px-5 py-12 md:px-10 xl:px-20">
-        <div className="mb-10 flex gap-3 rounded-xl border border-line bg-white p-5 text-sm text-ink-muted" role="note">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
-          <p><span className="font-semibold text-ink">{tb("badge")}. </span>{tb("disclaimer")} {tb("photos")}</p>
-        </div>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className={col}>
             <Logo />

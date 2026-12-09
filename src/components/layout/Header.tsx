@@ -35,14 +35,14 @@ export function Header() {
   if (pathname.startsWith("/admin")) return null;
 
   return (
-    <header className={cn("sticky top-0 z-40 transition-colors duration-300", overHero ? "bg-transparent text-white" : "border-b border-line bg-white text-ink")}>
+    <header className={cn("sticky top-0 z-40 transition-colors duration-300", overHero ? "bg-transparent text-ink" : "border-b border-line bg-white/95 text-ink backdrop-blur")}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-ink">{tn("skip")}</a>
       <div className="mx-auto flex h-20 max-w-page items-center justify-between gap-4 px-5 md:px-10 xl:px-20">
         <Link href="/" aria-label={tn("home")} className="flex shrink-0 items-center gap-2">
           <motion.span initial={{ x: -8 }} animate={{ x: 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-            <Logo className={cn(overHero && "text-white", "[&>span]:hidden lg:[&>span]:inline")} />
+            <Logo className="[&>span]:hidden lg:[&>span]:inline" />
           </motion.span>
-          <span className={cn("hidden rounded-full px-2 py-0.5 text-[11px] font-semibold xl:inline", overHero ? "bg-white/15 text-white" : "bg-brand-soft text-brand")}>{tb("badge")}</span>
+          <span className={cn("hidden rounded-full px-2 py-0.5 text-[11px] font-semibold xl:inline", "bg-brand-soft text-brand")}>{tb("badge")}</span>
         </Link>
 
         <motion.button
@@ -66,12 +66,12 @@ export function Header() {
         </motion.button>
 
         <div className="hidden shrink-0 items-center gap-1 md:flex">
-          <Link href="/plans" className={cn("hidden rounded-full px-3 py-2.5 text-sm font-semibold transition lg:inline-block", overHero ? "hover:bg-white/10" : "hover:bg-canvas-soft")}>{tn("plans")}</Link>
-          <Link href="/compare" className={cn("rounded-full px-3 py-2.5 text-sm font-semibold transition", overHero ? "hover:bg-white/10" : "hover:bg-canvas-soft")}>{tn("compare")}</Link>
-          <LanguageButton className={overHero ? "hover:bg-white/10" : ""} />
+          <Link href="/plans" className={cn("hidden rounded-full px-3 py-2.5 text-sm font-semibold transition lg:inline-block", "hover:bg-black/5")}>{tn("plans")}</Link>
+          <Link href="/compare" className={cn("rounded-full px-3 py-2.5 text-sm font-semibold transition", "hover:bg-black/5")}>{tn("compare")}</Link>
+          <LanguageButton  />
           <UserMenu />
         </div>
-        <div className="md:hidden"><LanguageButton className={overHero ? "hover:bg-white/10" : ""} /></div>
+        <div className="md:hidden"><LanguageButton  /></div>
       </div>
       <Modal open={searchOpen} onClose={() => setSearchOpen(false)} title={tn("search")} closeLabel={tn("close")} size="lg" className="sm:overflow-visible">
         <div className="p-4 sm:p-6">

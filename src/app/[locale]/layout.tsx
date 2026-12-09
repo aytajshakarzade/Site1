@@ -11,7 +11,7 @@ import { CompareBar } from "@/components/listing/CompareBar";
 import { Footer } from "@/components/layout/Footer";
 import { getListings } from "@/lib/data";
 import { getSessionUser } from "@/lib/supabase/server";
-import { isSupabaseConfigured, SITE_URL } from "@/lib/supabase/config";
+import { SITE_URL } from "@/lib/supabase/config";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -37,14 +37,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [{ profile }, listings, tb] = await Promise.all([getSessionUser(), getListings(), getTranslations("brand")]);
+  const [{ profile }, listings] = await Promise.all([getSessionUser(), getListings()]);
   const mini = listings.map((l) => ({ id: l.id, slug: l.slug, title: l.title, images: l.images.slice(0, 1) }));
   return (
     <html lang={locale}>
       <body>
         <NextIntlClientProvider>
           <AppProviders initialProfile={profile}>
-            {!isSupabaseConfigured && <div className="bg-ink px-4 py-2 text-center text-xs text-white">{tb("demoMode")}</div>}
             <Suspense><Header /></Suspense>
             <main id="main" className="min-h-[60vh]">{children}</main>
             <Suspense><Footer /></Suspense>
