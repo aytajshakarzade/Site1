@@ -46,6 +46,7 @@ export const getListings = cache(async (): Promise<Listing[]> => {
   const sb = await getServerSupabase();
   if (!sb) return CATALOG.filter((l) => l.isActive);
   const { data, error } = await sb.from("listings").select(LISTING_SELECT).eq("is_active", true).order("created_at");
+  if (error?.code === "PGRST205") return CATALOG.filter((listing) => listing.isActive);
   if (error) throw new Error(error.message);
   return (data ?? []).map(mapListing);
 });
@@ -53,7 +54,8 @@ export const getListings = cache(async (): Promise<Listing[]> => {
 export const getListingBySlug = cache(async (slug: string): Promise<Listing | null> => {
   const sb = await getServerSupabase();
   if (!sb) return CATALOG.find((l) => l.slug === slug && l.isActive) ?? null;
-  const { data } = await sb.from("listings").select(LISTING_SELECT).eq("slug", slug).eq("is_active", true).maybeSingle();
+  const { data, error } = await sb.from("listings").select(LISTING_SELECT).eq("slug", slug).eq("is_active", true).maybeSingle();
+  if (error?.code === "PGRST205") return CATALOG.find((listing) => listing.slug === slug && listing.isActive) ?? null;
   return data ? mapListing(data) : null;
 });
 
